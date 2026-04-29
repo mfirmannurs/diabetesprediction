@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <title>Prediksi Diabetes</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: linear-gradient(135deg, #4facfe, #00f2fe);
+            margin: 0;
+            padding: 0;
+        }
+        .container {
+            width: 400px;
+            margin: 50px auto;
+            background: white;
+            padding: 25px;
+            border-radius: 15px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+        }
+        h2 {
+            text-align: center;
+            margin-bottom: 20px;
+        }
+        input, select {
+            width: 100%;
+            padding: 10px;
+            margin: 8px 0;
+            border-radius: 8px;
+            border: 1px solid #ccc;
+        }
+        button {
+            width: 100%;
+            padding: 12px;
+            background: #4facfe;
+            border: none;
+            color: white;
+            font-weight: bold;
+            border-radius: 10px;
+            cursor: pointer;
+        }
+        button:hover {
+            background: #00c6ff;
+        }
+        .result {
+            margin-top: 20px;
+            text-align: center;
+            font-size: 18px;
+            font-weight: bold;
+            color: #333;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h2>Prediksi Diabetes</h2>
+
+    <form action="/predict" method="post">
+        <label>Hipertensi</label>
+        <select name="hypertension">
+            <option value="0">Tidak</option>
+            <option value="1">Ya</option>
+        </select>
+
+        <label>Penyakit Jantung</label>
+        <select name="heart_disease">
+            <option value="0">Tidak</option>
+            <option value="1">Ya</option>
+        </select>
+
+        <input type="number" step="0.1" name="berat_badan" placeholder="Berat Badan (kg)" required>
+        <input type="number" step="0.1" name="tinggi_badan" placeholder="Tinggi Badan (cm)" required>
+        <input type="number" step="0.1" name="HbA1c_level" placeholder="HbA1c Level" required>
+        <input type="number" step="0.1" name="blood_glucose_level" placeholder="Gula Darah" required>
+
+        <button type="submit">Prediksi</button>
+    </form>
+
+    {% if prediction %}
+    <div class="result">
+        BMI: {{ bmi }} <br>
+        Hasil: {{ prediction }}
+    </div>
+    {% endif %}
+</div>
+
+</body>
+</html>

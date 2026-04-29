@@ -1,0 +1,3 @@
+/> D:
+/> cd "D:\Kuliah\Artificial Intelligence"
+/> "C:\Users\Shinigami\AppData\Local\Programs\Python\Python310\python.exe" "D:\Kuliah\Artificial Intelligence\app.py"
